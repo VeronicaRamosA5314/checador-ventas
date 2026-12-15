@@ -40,7 +40,7 @@ const API='https://script.google.com/macros/s/AKfycbznDd620kl5OBIfvsnUp7xn-DMKhU
 const $=i=>document.getElementById(i);
 const dev=localStorage.dev||(localStorage.dev=crypto.randomUUID());
 const SIG={Entrada:['InicioComida','Salida'],InicioComida:['FinComida'],FinComida:['Salida'],Salida:[]};
-let u=null,gps='opcional';
+let u=null,gps='off';
 const cola=()=>JSON.parse(localStorage.cola||'[]');
 const msg=(t,ok)=>{$('m').textContent=t;$('m').className=ok?'ok':'err'};
 const api=async b=>(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)})).json();
